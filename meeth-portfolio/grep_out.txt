@@ -1,0 +1,8 @@
+/home/meeth/projects/personal-portfolio/meeth-portfolio/src/components/Brand/AlbumCover.tsx:10: * Default (no projectId) = main "Live at the Cluster" prism/vinyl cover.
+/home/meeth/projects/personal-portfolio/meeth-portfolio/src/components/Brand/AlbumCover.tsx:85:          LIVE AT THE CLUSTER
+/home/meeth/projects/personal-portfolio/meeth-portfolio/src/data.ts:77:    venue: 'NSM Nodal Centre, WCE — 5-node GPU cluster',
+/home/meeth/projects/personal-portfolio/meeth-portfolio/src/data.ts:80:      'I ran a 5-node GPU cluster at college. When something broke — a firewall, a node going offline, access issues — people messaged me. I was the one who fixed it.',
+/home/meeth/projects/personal-portfolio/meeth-portfolio/src/data.ts:82:      'Built a LeetCode-style judge for CUDA, MPI, and OpenMP code. Students submit; jobs queue through RabbitMQ, run sandboxed via Docker-in-Docker on the actual cluster, and get benchmark results back.',
+/home/meeth/projects/personal-portfolio/meeth-portfolio/src/data.ts:174:    description: 'The platform I built during my NSM internship. Students submit CUDA, MPI, OpenMP, or Python code. Jobs queue through RabbitMQ, run isolated in Docker-in-Docker containers on the actual cluster hardware, and return benchmark results.',
+/home/meeth/projects/personal-portfolio/meeth-portfolio/src/data.ts:179:      'Live results on cluster hardware',
+done

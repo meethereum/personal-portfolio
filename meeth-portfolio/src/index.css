@@ -1,0 +1,552 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════
+   FONTS — JetBrainsMono Nerd Font (self-hosted woff2)
+   Source: github.com/ryanoasis/nerd-fonts/releases — SIL OFL 1.1
+   Files placed in /public/fonts/
+   ═══════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: 'JetBrainsMonoNF';
+  src: url('/fonts/JetBrainsMonoNerdFont-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style:  normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrainsMonoNF';
+  src: url('/fonts/JetBrainsMonoNerdFont-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style:  normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrainsMonoNF';
+  src: url('/fonts/JetBrainsMonoNerdFont-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style:  normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrainsMonoNF';
+  src: url('/fonts/JetBrainsMonoNerdFont-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style:  italic;
+  font-display: swap;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES — single source of truth
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* palette — cool near-black, bone white, single cyan-green accent */
+  --ink:        #0a0d0f;
+  --ink-2:      #111518;
+  --ink-3:      #181d21;
+  --ink-4:      #202830;
+  --bone:       #dde8e4;
+  --bone-dim:   #8fa89f;
+  --amber:      #4fc38a;   /* renamed var, now a teal-green */
+  --amber-dim:  #1f5c3f;
+  --verm:       #3b8ecf;   /* second accent: slate blue */
+  --verm-dim:   #1a3d5c;
+
+  /* text */
+  --hi:    #dde8e4;
+  --mid:   rgba(221,232,228,0.6);
+  --lo:    rgba(221,232,228,0.3);
+  --ghost: rgba(221,232,228,0.1);
+
+  /* panel / layout */
+  --border:     rgba(233,225,208,0.08);
+  --border-hi:  rgba(233,225,208,0.18);
+  --gap:        2px;
+
+  /* per-section accent (mutated by JS) */
+  --accent:     var(--amber);
+  --accent-dim: var(--amber-dim);
+
+  /* sidebar width */
+  --sidebar-w:  220px;
+  /* playbar height */
+  --playbar-h:  56px;
+
+  color-scheme: dark;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE RESET
+   ═══════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100%; }
+
+body {
+  height: 100%;
+  background: var(--ink);
+  color: var(--hi);
+  /* Use NF everywhere — single font family */
+  font-family: 'JetBrainsMonoNF', 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Tabular nums everywhere */
+  font-variant-numeric: tabular-nums;
+}
+
+#root { height: 100%; }
+
+/* ── Selection ───────────────────────────────────────────────── */
+::selection { background: rgba(79,195,138,0.25); color: var(--bone); }
+
+/* ── Focus ───────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 1px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ghost); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-hi); }
+.thin-scroll { scrollbar-width: thin; scrollbar-color: var(--ghost) transparent; }
+
+/* ═══════════════════════════════════════════════════════════════
+   FILM GRAIN OVERLAY
+   feTurbulence — no image file, renders in GPU, flickers at 12fps
+   ═══════════════════════════════════════════════════════════════ */
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 192px 192px;
+  animation: grain 0.083s steps(1) infinite; /* 12fps */
+  mix-blend-mode: overlay;
+}
+
+@keyframes grain {
+  0%  { background-position: 0 0 }
+  11% { background-position: -20px 10px }
+  22% { background-position: 10px -15px }
+  33% { background-position: -5px 20px }
+  44% { background-position: 15px -5px }
+  55% { background-position: -10px 15px }
+  66% { background-position: 5px -20px }
+  77% { background-position: -15px 5px }
+  88% { background-position: 20px -10px }
+  100%{ background-position: 0 0 }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PANEL SYSTEM
+   Panels are separated by 1px borders + 2px gaps (like Hyprland).
+   Active panel gets an amber→vermilion animated gradient border.
+   ═══════════════════════════════════════════════════════════════ */
+
+.panel {
+  border: 1px solid var(--border);
+  background: var(--ink-2);
+}
+
+.panel-active {
+  border-color: transparent;
+  position: relative;
+}
+
+.panel-active::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--amber), var(--verm), var(--amber));
+  background-size: 200% 200%;
+  animation: borderFlow 3s linear infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes borderFlow {
+  0%   { background-position: 0% 50% }
+  50%  { background-position: 100% 50% }
+  100% { background-position: 0% 50% }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PAPER TEXTURE — cream panel (liner notes, credits)
+   ═══════════════════════════════════════════════════════════════ */
+
+.paper {
+  background: var(--bone);
+  color: var(--ink);
+  /* subtle halftone via radial-gradient pattern */
+  background-image:
+    radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.paper-dark {
+  background: var(--ink-3);
+  background-image:
+    radial-gradient(circle, rgba(233,225,208,0.025) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TYPOGRAPHY
+   ═══════════════════════════════════════════════════════════════ */
+
+.title-xl {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: var(--bone);
+}
+
+.hero-title-link {
+  display: inline-block;
+  position: relative;
+  text-shadow: 0 0 18px rgba(79,195,138,0.08);
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+  animation: heroTitleElectric 1.8s ease-in-out infinite;
+}
+
+.hero-title-link:hover {
+  color: var(--bone-dim);
+  text-shadow: 0 0 22px rgba(79,195,138,0.18);
+}
+
+@keyframes heroTitleElectric {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 8px rgba(79,195,138,0.12), 0 0 22px rgba(79,195,138,0.08);
+  }
+  48% {
+    opacity: 0.22;
+    text-shadow: 0 0 2px rgba(79,195,138,0.04);
+  }
+  68% {
+    opacity: 0.38;
+    text-shadow: 0 0 8px rgba(79,195,138,0.18), 0 0 24px rgba(79,195,138,0.12);
+  }
+  84% {
+    opacity: 0.82;
+    text-shadow: 0 0 14px rgba(79,195,138,0.3), 0 0 34px rgba(79,195,138,0.2);
+  }
+}
+
+.title-lg {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.0;
+  color: var(--bone);
+}
+
+.label-xs {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--lo);
+}
+
+.catalog {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--lo);
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   VINYL SPIN
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes vinylSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.vinyl-spin { animation: vinylSpin 2.4s linear infinite; }
+.vinyl-spin-slow { animation: vinylSpin 4s linear infinite; }
+
+/* ═══════════════════════════════════════════════════════════════
+   WAVEFORM BARS
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.25); }
+  50%       { transform: scaleY(1); }
+}
+
+.wave-bar { animation: waveBar 0.75s ease-in-out infinite; }
+
+/* ═══════════════════════════════════════════════════════════════
+   TRACK ROW HOVER — number → play glyph
+   ═══════════════════════════════════════════════════════════════ */
+
+.track-row .track-num   { display: flex; }
+.track-row .play-glyph  { display: none; }
+.track-row:hover .track-num  { display: none; }
+.track-row:hover .play-glyph { display: flex; color: var(--amber); }
+
+/* ═══════════════════════════════════════════════════════════════
+   STATUSLINE / POWERLINE
+   ═══════════════════════════════════════════════════════════════ */
+
+.statusline {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  height: var(--playbar-h);
+  display: flex;
+  align-items: stretch;
+  background: var(--ink);
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.sl-segment {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.sl-seg-accent {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.sl-seg-mid {
+  background: var(--ink-3);
+  color: var(--mid);
+}
+
+.sl-seg-dim {
+  background: var(--ink-2);
+  color: var(--lo);
+}
+
+/* Powerline arrow (CSS clip-path) */
+.pl-arrow-right::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  top: 0;
+  bottom: 0;
+  width: 13px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  z-index: 1;
+}
+
+/* CRT scanline flicker — statusline only */
+@keyframes scanline {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 4px; }
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 1px,
+    rgba(0,0,0,0.08) 1px,
+    rgba(0,0,0,0.08) 2px
+  );
+  animation: scanline 0.1s linear infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GOLD RECORD
+   ═══════════════════════════════════════════════════════════════ */
+
+.gold-record {
+  background: conic-gradient(
+    from 0deg,
+    #d4a800, #f2d060, #d4a800, #c08000, #f2d060, #d4a800
+  );
+  border-radius: 50%;
+}
+
+.silver-record {
+  background: conic-gradient(
+    from 0deg,
+    #9a9a9a, #d8d8d8, #9a9a9a, #808080, #d8d8d8, #9a9a9a
+  );
+  border-radius: 50%;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CUSTOM CURSOR
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (pointer: fine) {
+  /* hide system cursor — JS-driven cursor takes over */
+  /* Uncomment when cursor component is live:
+  * { cursor: none !important; }
+  */
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BOOT SCREEN
+   ═══════════════════════════════════════════════════════════════ */
+
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.boot-cursor::after {
+  content: '█';
+  animation: cursorBlink 0.6s step-end infinite;
+  color: var(--amber);
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LIGHT LEAK — ambient drift behind panels
+   ═══════════════════════════════════════════════════════════════ */
+
+.light-leak {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(80px);
+  mix-blend-mode: screen;
+  opacity: 0.06;
+  animation: leakDrift 20s ease-in-out infinite alternate;
+}
+
+.leak-amber { background: var(--amber); }
+.leak-verm  { background: var(--verm); }
+
+@keyframes leakDrift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(40px, -30px) scale(1.2); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ALBUM COVER HOVER — 3D tilt + glossy highlight
+   ═══════════════════════════════════════════════════════════════ */
+
+.cover-wrap {
+  transform-style: preserve-3d;
+  perspective: 800px;
+  transition: transform 0.1s linear;
+}
+
+.cover-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.cover-wrap:hover .cover-shine { opacity: 1; }
+
+/* ═══════════════════════════════════════════════════════════════
+   SPLIT-FLAP DIGIT (tour dates)
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes flipDown {
+  0%   { transform: rotateX(0deg); }
+  50%  { transform: rotateX(-90deg); }
+  51%  { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+.flip-digit {
+  animation: flipDown 0.4s ease-in-out forwards;
+  transform-origin: center bottom;
+  display: inline-block;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   KARAOKE LINES
+   ═══════════════════════════════════════════════════════════════ */
+
+.lyric-active {
+  color: var(--bone);
+  position: relative;
+}
+
+.lyric-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--amber);
+  animation: underlineSweep 1.5s ease-out forwards;
+}
+
+@keyframes underlineSweep {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+.lyric-past   { color: var(--lo); }
+.lyric-future { color: rgba(233,225,208,0.25); }
+
+/* ═══════════════════════════════════════════════════════════════
+   SLEEVE WEAR — covers get ring marks + corner scuffs
+   ═══════════════════════════════════════════════════════════════ */
+
+.sleeve-wear {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background:
+    radial-gradient(circle at 30% 70%, rgba(0,0,0,0.6) 0%, transparent 20%),
+    radial-gradient(circle at 70% 30%, rgba(0,0,0,0.4) 0%, transparent 15%);
+  border-radius: inherit;
+  mix-blend-mode: multiply;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   REDUCED MOTION — pause all non-essential animations
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .light-leak { display: none; }
+  body::after { display: none; }
+}
