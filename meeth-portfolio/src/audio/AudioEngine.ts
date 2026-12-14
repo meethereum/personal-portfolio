@@ -27,18 +27,18 @@ type SoundName =
 // Map sound name → public asset path.
 // Files live in /public/audio/. If a file is missing the engine silently skips it.
 const SOUND_URLS: Record<SoundName, string> = {
-  kick:          '/audio/kick.mp3',
-  snare:         '/audio/snare.mp3',
-  hihat:         '/audio/hihat.mp3',
-  crash:         '/audio/crash.mp3',
-  ride:          '/audio/ride.mp3',
-  tom1:          '/audio/tom1.mp3',
-  tom2:          '/audio/tom2.mp3',
-  scratch:       '/audio/scratch.mp3',
-  vinyl_crackle: '/audio/vinyl_crackle.mp3',
-  click:         '/audio/click.mp3',
-  plug:          '/audio/plug.mp3',
-  ambient:       '/audio/ambient_loop.mp3',
+  kick:          `${import.meta.env.BASE_URL}audio/kick.mp3`,
+  snare:         `${import.meta.env.BASE_URL}audio/snare.mp3`,
+  hihat:         `${import.meta.env.BASE_URL}audio/hihat.mp3`,
+  crash:         `${import.meta.env.BASE_URL}audio/crash.mp3`,
+  ride:          `${import.meta.env.BASE_URL}audio/ride.mp3`,
+  tom1:          `${import.meta.env.BASE_URL}audio/tom1.mp3`,
+  tom2:          `${import.meta.env.BASE_URL}audio/tom2.mp3`,
+  scratch:       `${import.meta.env.BASE_URL}audio/scratch.mp3`,
+  vinyl_crackle: `${import.meta.env.BASE_URL}audio/vinyl_crackle.mp3`,
+  click:         `${import.meta.env.BASE_URL}audio/click.mp3`,
+  plug:          `${import.meta.env.BASE_URL}audio/plug.mp3`,
+  ambient:       `${import.meta.env.BASE_URL}audio/ambient_loop.mp3`,
 };
 
 const VOLUMES: Partial<Record<SoundName, number>> = {
